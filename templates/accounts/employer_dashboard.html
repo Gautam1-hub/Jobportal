@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Employer Dashboard - Job Portal
+{% endblock %}
+
+{% block content %}
+
+<!-- Dashboard Header -->
+
+<div class="mb-4">
+
+    <h1 class="fw-bold">
+        Employer Dashboard
+    </h1>
+
+    <p class="text-muted">
+        Welcome back, {{ request.user.username }}!
+        Manage your company and job postings.
+    </p>
+
+</div>
+
+
+<!-- Quick Actions -->
+
+<div class="row g-4">
+
+
+    <!-- Company -->
+
+    <div class="col-md-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    🏢 Company
+                </h4>
+
+                <p class="text-muted">
+                    Create and manage your company
+                    information.
+                </p>
+
+                <a
+                    href="{% url 'create_company' %}"
+                    class="btn btn-primary"
+                >
+                    Create Company
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Post Job -->
+
+    <div class="col-md-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    ➕ Post a Job
+                </h4>
+
+                <p class="text-muted">
+                    Create a new job posting and
+                    find talented candidates.
+                </p>
+
+                <a
+                    href="{% url 'create_job' %}"
+                    class="btn btn-success"
+                >
+                    Post Job
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- My Jobs -->
+
+    <div class="col-md-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    💼 My Jobs
+                </h4>
+
+                <p class="text-muted">
+                    Manage your job postings and
+                    view applicants.
+                </p>
+
+                <a
+                    href="{% url 'my_jobs' %}"
+                    class="btn btn-primary"
+                >
+                    Manage Jobs
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Hiring Section -->
+
+<div class="card shadow-sm mt-5">
+
+    <div class="card-body text-center p-5">
+
+        <h2 class="fw-bold">
+            Find the right talent
+        </h2>
+
+        <p class="text-muted">
+            Post jobs, review applications and
+            manage candidates from one place.
+        </p>
+
+        <a
+            href="{% url 'create_job' %}"
+            class="btn btn-success btn-lg"
+        >
+            Post a New Job
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,344 @@
+body {
+    background: #f5f7fb;
+    color: #212529;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        #0d6efd,
+        #084298
+    );
+
+    color: white;
+
+    border-radius: 20px;
+
+    padding: 70px 40px;
+
+    margin-bottom: 50px;
+}
+
+.hero-section h1 {
+    font-weight: 700;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    border: none;
+    border-radius: 14px;
+}
+
+.card-hover {
+    transition: 0.25s;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.10) !important;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+
+/* =========================
+   FORMS
+========================= */
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 11px 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard-card {
+    height: 100%;
+
+    transition: 0.25s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+.dashboard-icon {
+    font-size: 2rem;
+}
+
+
+/* =========================
+   JOB CARD
+========================= */
+
+.job-card {
+    transition: 0.25s;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-header {
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status-badge {
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 80px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 45px 25px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+}
+.page-title {
+    font-weight: 700;
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-size: 1.5rem;
+}
+
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    opacity: 0.5;
+}
+/* =========================
+   PROFESSIONAL NAVBAR
+========================= */
+
+.navbar {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    font-size: 1.45rem;
+    letter-spacing: -0.3px;
+}
+
+.navbar-brand:hover {
+    opacity: 0.95;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.navbar .btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.navbar .dropdown-menu {
+    min-width: 220px;
+    border-radius: 12px;
+}
+
+.navbar .dropdown-item {
+    border-radius: 7px;
+    margin: 2px 5px;
+    width: auto;
+}
+
+.navbar .dropdown-item:hover {
+    background: #f1f3f5;
+}
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        padding-top: 15px;
+    }
+
+    .navbar .nav-item {
+        margin-bottom: 5px;
+    }
+
+    .navbar .btn {
+        width: 100%;
+    }
+
+}
+/* =========================
+   EDIT PROFILE
+========================= */
+
+.profile-section-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #e9f2ff;
+    color: #0d6efd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.profile-tip {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+}
+
+.profile-tip:last-child {
+    margin-bottom: 0;
+}
+
+.edit-profile-card {
+    border-radius: 16px;
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    padding: 10px 14px;
+}
+
+textarea.form-control {
+    min-height: 130px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+.form-label {
+    margin-bottom: 8px;
+}
+
+.progress {
+    border-radius: 20px;
+}
+
+.progress-bar {
+    border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+
+    .card-body {
+        padding: 1.5rem !important;
+    }
+
+}

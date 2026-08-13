@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ job.title }} - Job Portal
+{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- Main Job Information -->
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <h1 class="fw-bold mb-2">
+                    {{ job.title }}
+                </h1>
+
+                <h5 class="text-muted mb-4">
+                    {{ job.company.name }}
+                </h5>
+
+
+                <!-- Job Information -->
+
+                <div class="row mb-4">
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>📍 Location</strong>
+
+                        <p class="text-muted mb-0">
+                            {{ job.location }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>💼 Job Type</strong>
+
+                        <p class="mb-0">
+
+                            <span class="badge bg-primary">
+                                {{ job.get_job_type_display }}
+                            </span>
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>💰 Salary</strong>
+
+                        <p class="text-muted mb-0">
+                            ₹{{ job.salary }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <strong>📂 Category</strong>
+
+                        <p class="text-muted mb-0">
+                            {{ job.category.name }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- Description -->
+
+                <h4 class="fw-bold mt-4">
+                    Job Description
+                </h4>
+
+                <p>
+                    {{ job.description|linebreaks }}
+                </p>
+
+
+                <!-- Requirements -->
+
+                <h4 class="fw-bold mt-4">
+                    Requirements
+                </h4>
+
+                <p>
+                    {{ job.requirements|linebreaks }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Apply Card -->
+
+    <div class="col-lg-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="fw-bold">
+                    Interested in this job?
+                </h4>
+
+                <p class="text-muted">
+                    Apply now and take the next step
+                    in your career.
+                </p>
+
+
+                {% if request.user.is_authenticated %}
+
+                    {% if request.user.profile.role == 'jobseeker' %}
+
+                        <a
+                            href="{% url 'apply_job' job.id %}"
+                            class="btn btn-success btn-lg w-100"
+                        >
+                            Apply Now
+                        </a>
+
+                    {% elif request.user.profile.role == 'employer' %}
+
+                        <div class="alert alert-info">
+                            Employers cannot apply for jobs.
+                        </div>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <a
+                        href="{% url 'login' %}"
+                        class="btn btn-primary btn-lg w-100"
+                    >
+                        Login to Apply
+                    </a>
+
+                    <p class="text-center text-muted mt-3 mb-0">
+                        Don't have an account?
+                    </p>
+
+                    <div class="text-center mt-2">
+
+                        <a href="{% url 'register' %}">
+                            Create Account
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Company Card -->
+
+        <div class="card shadow-sm mt-4">
+
+            <div class="card-body">
+
+                <h5 class="fw-bold">
+                    About the Company
+                </h5>
+
+                <h6>
+                    {{ job.company.name }}
+                </h6>
+
+                <p class="text-muted">
+                    {{ job.company.description }}
+                </p>
+
+                {% if job.company.location %}
+
+                    <p>
+                        📍 {{ job.company.location }}
+                    </p>
+
+                {% endif %}
+
+                {% if job.company.website %}
+
+                    <a
+                        href="{{ job.company.website }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Visit Company Website
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Back to Jobs -->
+
+<div class="mt-4">
+
+    <a
+        href="{% url 'job_list' %}"
+        class="btn btn-outline-secondary"
+    >
+        ← Back to Jobs
+    </a>
+
+</div>
+
+{% endblock %}

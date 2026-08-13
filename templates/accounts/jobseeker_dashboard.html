@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Job Seeker Dashboard - Job Portal
+{% endblock %}
+
+{% block content %}
+
+<!-- Dashboard Header -->
+
+<div class="mb-4">
+
+    <h1 class="fw-bold">
+        Job Seeker Dashboard
+    </h1>
+
+    <p class="text-muted">
+        Welcome back, {{ request.user.username }}!
+        Find your next career opportunity.
+    </p>
+
+</div>
+
+
+<!-- Quick Actions -->
+
+<div class="row g-4">
+
+
+    <!-- My Profile -->
+
+    <div class="col-md-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    👤 My Profile
+                </h4>
+
+                <p class="text-muted">
+                    Update your personal information,
+                    skills, education, experience and resume.
+                </p>
+
+                <a
+                    href="{% url 'profile' %}"
+                    class="btn btn-primary"
+                >
+                    View Profile
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Browse Jobs -->
+
+    <div class="col-md-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    🔍 Browse Jobs
+                </h4>
+
+                <p class="text-muted">
+                    Search for jobs by title, location,
+                    category and job type.
+                </p>
+
+                <a
+                    href="{% url 'job_list' %}"
+                    class="btn btn-primary"
+                >
+                    Find Jobs
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- My Applications -->
+
+    <div class="col-md-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    📄 My Applications
+                </h4>
+
+                <p class="text-muted">
+                    Track the jobs you have applied for
+                    and check their current status.
+                </p>
+
+                <a
+                    href="{% url 'my_applications' %}"
+                    class="btn btn-primary"
+                >
+                    View Applications
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Career Section -->
+
+<div class="card shadow-sm mt-5">
+
+    <div class="card-body text-center p-5">
+
+        <h2 class="fw-bold">
+            Ready for your next opportunity?
+        </h2>
+
+        <p class="text-muted">
+            Explore available jobs and apply for positions
+            that match your skills.
+        </p>
+
+        <a
+            href="{% url 'job_list' %}"
+            class="btn btn-success btn-lg"
+        >
+            Explore Jobs
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

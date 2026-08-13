@@ -1,0 +1,311 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Jobs - Job Portal
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="mb-4">Available Jobs</h1>
+
+
+    <!-- Search and Filters -->
+
+    <form method="GET" class="card card-body shadow-sm mb-4">
+
+        <!-- Search -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Search Jobs
+            </label>
+
+            <input
+                type="text"
+                name="q"
+                class="form-control"
+                placeholder="Search by job title..."
+                value="{{ query|default:'' }}"
+            >
+
+        </div>
+
+
+        <!-- Location -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Location
+            </label>
+
+            <input
+                type="text"
+                name="location"
+                class="form-control"
+                placeholder="Enter location..."
+                value="{{ location|default:'' }}"
+            >
+
+        </div>
+
+
+        <!-- Job Type -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Job Type
+            </label>
+
+            <select
+                name="job_type"
+                class="form-select"
+            >
+
+                <option value="">
+                    All Job Types
+                </option>
+
+                {% for value, label in job_types %}
+
+                    <option
+                        value="{{ value }}"
+                        {% if job_type == value %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Category -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Category
+            </label>
+
+            <select
+                name="category"
+                class="form-select"
+            >
+
+                <option value="">
+                    All Categories
+                </option>
+
+                {% for cat in categories %}
+
+                    <option
+                        value="{{ cat.id }}"
+                        {% if category == cat.id|stringformat:"s" %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ cat.name }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Search Jobs
+            </button>
+
+            <a
+                href="{% url 'job_list' %}"
+                class="btn btn-secondary"
+            >
+                Clear Filters
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- Job List -->
+
+    {% for job in jobs %}
+
+        <div class="card mb-4 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    {{ job.title }}
+                </h4>
+
+
+                <h6 class="text-muted mb-3">
+                    {{ job.company.name }}
+                </h6>
+
+
+                <p class="mb-2">
+
+                    <strong>Location:</strong>
+                    {{ job.location }}
+
+                </p>
+
+
+                <p class="mb-2">
+
+                    <strong>Job Type:</strong>
+
+                    <span class="badge bg-primary">
+                        {{ job.get_job_type_display }}
+                    </span>
+
+                </p>
+
+
+                <p class="mb-2">
+
+                    <strong>Salary:</strong>
+                    ₹{{ job.salary }}
+
+                </p>
+
+
+                <p class="mb-3">
+
+                    <strong>Category:</strong>
+                    {{ job.category.name }}
+
+                </p>
+
+
+                <a
+                    href="{% url 'job_detail' job.id %}"
+                    class="btn btn-primary"
+                >
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="alert alert-info">
+
+            No jobs are currently available.
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- Pagination -->
+
+    {% if page_obj.has_other_pages %}
+
+        <nav aria-label="Job pagination">
+
+            <ul class="pagination justify-content-center">
+
+
+                <!-- Previous -->
+
+                {% if page_obj.has_previous %}
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="?q={{ query }}&location={{ location }}&job_type={{ job_type }}&category={{ category }}&page={{ page_obj.previous_page_number }}"
+                        >
+                            Previous
+                        </a>
+
+                    </li>
+
+                {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Previous
+                        </span>
+
+                    </li>
+
+                {% endif %}
+
+
+                <!-- Current Page -->
+
+                <li class="page-item active">
+
+                    <span class="page-link">
+
+                        Page {{ page_obj.number }}
+                        of {{ page_obj.paginator.num_pages }}
+
+                    </span>
+
+                </li>
+
+
+                <!-- Next -->
+
+                {% if page_obj.has_next %}
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="?q={{ query }}&location={{ location }}&job_type={{ job_type }}&category={{ category }}&page={{ page_obj.next_page_number }}"
+                        >
+                            Next
+                        </a>
+
+                    </li>
+
+                {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Next
+                        </span>
+
+                    </li>
+
+                {% endif %}
+
+
+            </ul>
+
+        </nav>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
